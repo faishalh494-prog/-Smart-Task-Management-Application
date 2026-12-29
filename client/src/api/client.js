@@ -1,7 +1,9 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  // Production (Render): same origin, e.g. https://app.onrender.com/api
+  // Local dev: set VITE_API_URL=http://localhost:5000/api in client/.env
+  baseURL: import.meta.env.VITE_API_URL || "/api",
 });
 
 // Attach JWT to every request (Phase 4)

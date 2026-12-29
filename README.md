@@ -14,8 +14,8 @@ Full-stack task manager with per-user accounts, built as a phase-driven project.
 - `server/` – Express REST API
 - `server/db/schema.sql` – Users & Tasks tables
 
-## Setup
-1. **Database** – create a Supabase/PostgreSQL project, then run `server/db/schema.sql` in the SQL editor.
+## Setup (local)
+1. **Database** – create a PostgreSQL database (or use Supabase), then run `server/db/schema.sql`.
 2. **Server** – copy `server/.env.example` → `server/.env` (set `DATABASE_URL`, `JWT_SECRET`), then:
    ```bash
    cd server && npm install && npm run dev
@@ -25,6 +25,18 @@ Full-stack task manager with per-user accounts, built as a phase-driven project.
    cd client && npm install && npm run dev
    ```
 4. Open http://localhost:5173
+
+## Deploy to Render (Blueprint)
+The repo root contains `render.yaml` — one free web service (serves the React build
+and the API from a single Node process) plus one free PostgreSQL database.
+
+1. On [Render](https://dashboard.render.com): **New + → Blueprint** → select this repository.
+2. Render reads `render.yaml` and provisions both resources — click **Apply**.
+3. The schema (`server/db/schema.sql`) must be applied once to the Render database:
+   use the Render dashboard **PSQL console** and paste the SQL file contents.
+
+> Note: Render's free PostgreSQL expires after 30 days; upgrade the instance or export
+> data before then to keep it running for free-tier refresh.
 
 ## API
 | Method | Route                | Auth | Purpose |

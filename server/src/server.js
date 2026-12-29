@@ -27,6 +27,19 @@ app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes); // protected inside task.routes
 
+// Serve the built React frontend (single web service on Render)
+const path = require("path");
+const fs = require("fs");
+const clientDist = path.join(__dirname, "..", "..", "client", "dist");
+if (fs.existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  // SPA routing: send index.html for any non-API route
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api/")) return next();
+    res.sendFile(path.join(clientDist, "index.html"));
+  });
+}
+
 app.use(notFound);
 app.use(errorHandler);
 
