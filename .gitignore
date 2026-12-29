@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.pg/
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
+
+server/db-probe.js
+server/db-setup.js
+server/db-verify.js
